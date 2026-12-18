@@ -9,17 +9,62 @@
 
 # TODO 1: Identify the information the movement process needs.
 # Consider the player's current room and movement command.
+SET current_room = "Hangar Bay"
+SET valid_directions = ["go North", "go South", "go East", "go West", "Exit"]
 
 # TODO 2: Prompt for and receive the player's movement command.
+DISPLAY "Enter your move:"
+READ user_input
 
 # TODO 3: Validate whether the requested movement is possible from the
 # current room. Show the decision clearly.
+IF direction is in valid_directions THEN
+    // Check if that direction is valid for the CURRENT room
+    IF direction is a key in rooms[current_room] THEN
+        SET current_room = rooms[current_room] [direction]
+    ELSE
+        DISPLAY "This area is off limit!"
+    END IF
+ELSE
+    DISPLAY "Invalid direction!"
+END IF
 
 # TODO 4: Describe what happens when the movement command is valid.
 # Include the room update and player output.
+// Assuming "Go" is the action and "direction" is a valid key in rooms[current_room]
+IF direction is in rooms[current_room]
+    // 1 & 2. Look up the exit room and update the player's location
+    SET current_room = rooms[current_room] [direction]
+    DISPLAY "You have entered the" + current_room + "." 
 
 # TODO 5: Describe what happens when the movement command is invalid.
 # Include the output the player should receive.
+IF len(command_words) == 2 AND command_words[0] == "Go":
+    direction = command_words[1]
+    IF direction IN ["North", "South", "East", "West"]:
+        IF direction IN rooms[current_room]:
+            current_room = rooms[current_room] [direction]
+        ELSE:
+            DISPLAY "This is a dead end!"
+    ELSE:
+        DISPLAY "Invalid direction! Try again!"
+ELSE:
+    DISPLAY "Invalid command! Try something different!"
 
 # TODO 6: Show how movement fits into repeated gameplay.
 # The final game continues accepting commands until a required ending occurs.
+WHILE game_over == FALSE 
+// Show current location and inventory
+DISPLAY "You have entered the" + current_room
+DISPLAY "You have retrieved the" + inventory
+
+// Check if current room triggers the endgame
+IF current_room == "Egg Chamber" THEN
+    IF length of inventory == REQUIRED_ITEMS THEN
+        DISPLAY "You killed the Alien Queen and can access the Shuttle. Safe travels Lieutenant."
+    ELSE
+        DISPLAY "The Alien Queen lounges at you. There is nothing you can do. You shall be remembered."
+END IF
+SET game_over = TRUE
+BREAK // Exit the loop immediately
+

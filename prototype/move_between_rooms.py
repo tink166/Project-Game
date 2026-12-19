@@ -49,5 +49,6 @@ while current_room != "exit":
     # Handle unrecognized commands or typos.
 else:
     print("Invalid command. Please enter "go [direction]" or "exit".")
+          
     
     
